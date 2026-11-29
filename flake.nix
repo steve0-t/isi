@@ -18,7 +18,7 @@
       "x86_64-darwin"
     ];
   in {
-    devShells = builtins.genAttrs systems (system: let
+    devShells = nixpkgs.lib.genAttrs systems (system: let
       pkgs = nixpkgs.legacyPackages.${system};
     in {
       default = pkgs.mkShell {
